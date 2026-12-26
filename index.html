@@ -97,7 +97,39 @@ footer{border-top:1px solid #ffffff1a;padding:42px 22px;color:#aaa2d6;max-width:
 @media(max-width:850px){.formgrid,.steps{grid-template-columns:1fr}}@media(max-width:850px){.nav nav{display:none}.hero,.builder,.calc{grid-template-columns:1fr}.hero{min-height:auto;padding-top:34px}.orbwrap{min-height:430px}.r1{width:390px;height:390px}.r2{width:450px;height:450px}.grid{grid-template-columns:1fr}.moments{grid-template-columns:1fr 1fr}.player{min-height:430px}.cf2{right:2%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 :focus-visible{outline:3px solid #8ef3df;outline-offset:3px}
-</style></head><body>
+
+/* immersive-v2 */
+#scrollbarTop{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8ef3df,#7c5cff,#ff6fb5);z-index:60}
+#cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(142,243,223,.16),rgba(124,92,255,.10) 42%,transparent 68%);transform:translate(-50%,-50%);left:70%;top:20%}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.nav a.active{color:#8ef3df}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.quick button{text-align:left;border:1px solid #ffffff24;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));color:#fff;border-radius:26px;padding:24px;transition:.25s}
+.quick button:hover,.quick button:focus-visible{transform:translateY(-5px);border-color:#8ef3df88}
+.quick b{font-size:21px;display:block;margin:8px 0}.quick span{color:#cbc4f2;line-height:1.5}.quick .ico{font-size:30px}
+#liveSummary{margin-top:18px;border:1px dashed rgba(142,243,223,.5);border-radius:20px;padding:16px 18px;color:#dffcf4;background:rgba(0,191,166,.08);line-height:1.6}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 4px}
+.filters button{border:1px solid #ffffff2a;background:#ffffff10;color:#eeeaff;border-radius:999px;padding:11px 17px}
+.filters button.sel{background:#8ef3df;color:#10231f;font-weight:850}
+#catalogue .card.hide{display:none}
+#catalogue .card.playing{border-color:#8ef3df;box-shadow:0 0 0 1px #8ef3df66,0 24px 70px rgba(0,191,166,.18)}
+#nowBar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:40;width:min(680px,calc(100vw - 28px));background:rgba(18,13,46,.88);backdrop-filter:blur(18px);border:1px solid #ffffff2a;border-radius:24px;padding:14px 16px;display:flex;gap:14px;align-items:center;transition:.4s;box-shadow:0 24px 70px #000a}
+#nowBar.show{transform:translate(-50%,0)}#nowBar b{flex:1;line-height:1.35}#nowBar small{display:block;color:#bdb4e8;font-weight:400}
+#nowToggle{width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#8ef3df,#7c5cff);font-size:20px;color:#130e33;flex:none}
+#nowProgress{position:absolute;left:18px;right:18px;bottom:7px;height:3px;background:#ffffff22;border-radius:99px;overflow:hidden}#nowProgress i{display:block;height:100%;width:0;background:#8ef3df}
+.mixer{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.mix{border:1px solid #ffffff22;border-radius:26px;padding:24px;background:rgba(255,255,255,.055)}
+.mix button{width:100%;border:0;border-radius:999px;padding:13px;background:#ffffff14;color:#fff;font-weight:800}.mix.on button{background:#8ef3df;color:#10231f}
+.mix p{color:#cbc4f2;line-height:1.55}
+#immersive{position:fixed;inset:0;z-index:80;background:radial-gradient(60% 50% at 50% 38%,#2a1c6e,#0b0920 72%);display:none;place-items:center;text-align:center;padding:24px}
+#immersive.open{display:grid}
+#immOrb{width:min(62vw,380px);aspect-ratio:1;border-radius:50%;margin:auto;background:radial-gradient(circle at 35% 30%,#fff9 0 4%,#8ef3df77 18%,#7c5cff66 48%,#160f3d 74%);box-shadow:0 0 110px #7c5cff99,inset -35px -45px 80px #0009;transition:transform 4s ease-in-out}
+#immOrb.inhale{transform:scale(1.16)}#immPhase{font-family:Georgia,serif;font-size:clamp(34px,6vw,58px);margin:28px 0 6px}#immCount{color:#cbc4f2;font-size:19px}
+#immClose{position:absolute;top:20px;right:20px}
+#mobileCta{display:none}
+@media(max-width:850px){.quick,.mixer{grid-template-columns:1fr}#mobileCta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:35}.hero{padding-bottom:70px}body{padding-bottom:76px}#nowBar{bottom:86px}}
+</style></head><body><div id="scrollbarTop"></div><div id="cursorGlow" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas><div class="glow"></div>
 <header><div class="nav"><a class="logo" href="#">calmora<i>.</i></a><nav><a href="#minute">Séance minute</a><a href="#prix">Prix</a><a href="#therapeutes">Thérapeutes</a><a href="#pro">Cabinets · QR</a><a href="#faq">Questions</a></nav><button class="cta" onclick="goMinute()">Créer ma séance</button></div></header>
 <main>
@@ -105,7 +137,7 @@ footer{border-top:1px solid #ffffff1a;padding:42px 22px;color:#aaa2d6;max-width:
 <span class="eyebrow"><span class="dot"></span> Le futur de l’hypnose audio · en français</span>
 <h1>L’hypnose,<br><em>prête à la minute.</em></h1>
 <p class="lead">Dis le moment que tu traverses. Calmora compose une séance personnalisée — voix, ambiance, durée — prête en environ une minute. Sans abonnement obligatoire.</p>
-<div class="actions"><button class="cta big" onclick="goMinute()">Composer ma séance →</button><button class="ghost" id="breathBtn">Respirer avec l’orbe</button></div>
+<div class="actions"><button class="cta big" onclick="goMinute()">Composer ma séance →</button><button class="ghost" id="breathBtn">Respirer avec l’orbe</button><button class="ghost" id="immBtn">Mode immersif plein écran</button></div>
 <p class="micro">Séance minute express : 7 min / 1 CHF · 12 min / 3 CHF · 20 min / 5 CHF · questionnaire approfondi après le lancement · détente et moment calme</p>
 </div>
 <div class="orbwrap"><div class="ring r1"></div><div class="ring r2"></div><div id="orb" role="img" aria-label="Orbe de respiration interactive"></div>
@@ -113,6 +145,14 @@ footer{border-top:1px solid #ffffff1a;padding:42px 22px;color:#aaa2d6;max-width:
 <div class="chipfloat cf2"><b>Voix Sacha</b><span>chaleureuse, proche · Laetitia · Antoine</span></div>
 <div class="chipfloat cf3"><b>Audio 360°</b><span>ambiance binaurale au casque</span></div></div></div>
 
+
+<section id="depart" style="padding-top:26px"><span class="tag">Départ intuitif</span><h2 id="greeting">Un moment, trois taps.</h2>
+<p class="sub">Pas besoin de tout lire. Choisis ce que tu traverses maintenant : Calmora règle le moment, la durée et l’ambiance, puis t’amène directement à la composition.</p>
+<div class="quick">
+<button data-quick="pause"><span class="ico">◐</span><b>J’ai 5 minutes</b><span>Une pause courte pour souffler, entre deux choses.</span></button>
+<button data-quick="soir"><span class="ico">☾</span><b>Je ferme la journée</b><span>Le lac au crépuscule, voix Sacha, 7 minutes pour déposer.</span></button>
+<button data-quick="nuit"><span class="ico">✦</span><b>Je veux m’endormir</b><span>La maison qui s’endort, format long et voix douce.</span></button>
+</div><p class="micro" id="timeHint"></p></section>
 <section id="minute"><span class="tag">Séance personnalisée</span><h2>Tes choix.<br>Une minute. Ton moment.</h2>
 <p class="sub">Choisis, lance la composition, écoute la démonstration. La voix par défaut est Sacha, prise émotionnelle validée à l’écoute. Sur cette page de présentation, aucun paiement n’est pris : l’achat se fait dans l’application.</p>
 <div class="builder">
@@ -149,7 +189,7 @@ footer{border-top:1px solid #ffffff1a;padding:42px 22px;color:#aaa2d6;max-width:
 <div class="step"><h3>4 · Ambiance</h3><div class="opts" data-k="ambiance">
 <button class="opt sel">Lac au crépuscule</button><button class="opt">Clairière</button><button class="opt">Nuit étoilée</button><button class="opt">Pluie douce</button></div></div>
 <div class="progress"><div class="bar" id="bar"></div></div>
-<p id="status">Prêt quand tu l’es.</p>
+<p id="status">Prêt quand tu l’es.</p><div id="liveSummary" aria-live="polite"></div>
 <button class="cta big" id="compose" style="width:100%">Composer ma séance — découverte 1 CHF</button>
 </div>
 <div class="glass player" id="player">
@@ -205,9 +245,18 @@ footer{border-top:1px solid #ffffff1a;padding:42px 22px;color:#aaa2d6;max-width:
 <article class="card"><span class="tag">VR · après le lancement</span><h3>Audio d’abord, VR ensuite</h3><p class="sub">Au lancement : audio et audio spatial au casque. La VR n’est pas vendue au lancement (Premium simulateur seul) ; elle reste réservée aux droits déjà accordés.</p></article>
 </div></section>
 
+
+<section id="ambiances"><span class="tag">Ambiances vivantes</span><h2>Compose ton fond sonore,<br>avant même la séance.</h2>
+<p class="sub">Trois matières générées en direct dans ton navigateur, sans fichier à charger. Active, mélange, règle le volume — c’est l’esprit de l’ambiance qui accompagnera ta séance. Casque recommandé.</p>
+<div class="mixer">
+<div class="mix" data-mix="pluie"><h3>Pluie douce</h3><p>Un voile régulier, comme derrière une vitre le soir.</p><button aria-pressed="false">Écouter</button><input type="range" min="0" max="100" value="55" aria-label="Volume pluie douce"></div>
+<div class="mix" data-mix="lac"><h3>Lac au crépuscule</h3><p>Des vagues lentes qui respirent à ton rythme.</p><button aria-pressed="false">Écouter</button><input type="range" min="0" max="100" value="55" aria-label="Volume lac"></div>
+<div class="mix" data-mix="nuit"><h3>Nuit étoilée</h3><p>Un souffle très bas, presque le silence, pour s’endormir.</p><button aria-pressed="false">Écouter</button><input type="range" min="0" max="100" value="40" aria-label="Volume nuit étoilée"></div>
+</div><p class="micro">Démonstration d’ambiance générée localement. Aucun son ne démarre sans ton tap.</p></section>
 <section id="catalogue"><span class="tag">Catalogue de lancement</span><h2>Huit séances à écouter,<br>dès maintenant.</h2>
 <p class="sub">Le catalogue noyau Calmora : 70 minutes de pauses guidées, voix générées par IA et validées à l’écoute. Contenu de détente, sans allégation médicale ; n’écoute pas en conduisant.</p>
-<div class="grid">
+<div class="filters" role="group" aria-label="Filtrer le catalogue">
+<button class="sel" data-filter="tous">Toutes · 8</button><button data-filter="court">Courtes · ≤ 7 min</button><button data-filter="soir">Soir &amp; nuit</button><button data-filter="duo">Deux voix</button></div><div class="grid">
 <article class="card"><span class="tag">Sacha · 5 min</span><h3>En attendant, cinq minutes pour souffler</h3><audio controls preload="none" src="https://github.com/kamtoine/calmora-site/releases/download/catalogue-v1/en-attendant-cinq-minutes.mp3" style="width:100%;margin-top:12px"></audio></article>
 <article class="card"><span class="tag">Laetitia · 3 min</span><h3>La pause du couloir</h3><audio controls preload="none" src="https://github.com/kamtoine/calmora-site/releases/download/catalogue-v1/la-pause-du-couloir.mp3" style="width:100%;margin-top:12px"></audio></article>
 <article class="card"><span class="tag">Antoine · 5 min</span><h3>Entre deux rendez-vous</h3><audio controls preload="none" src="https://github.com/kamtoine/calmora-site/releases/download/catalogue-v1/entre-deux-rendez-vous.mp3" style="width:100%;margin-top:12px"></audio></article>
@@ -263,6 +312,13 @@ Calmora est éditée par Virtual Reality Concept Sàrl, à Ollon, en Suisse. Con
 <a href="#pro">Calmora Pro · QR</a><a href="#therapeutes">Thérapeutes</a><a href="/contact/">Contact</a><a href="/cgv/">Conditions générales</a><a href="/politique-de-confidentialite/">Confidentialité</a><a href="/suppression/">Supprimer mon compte</a><a href="/mentions-legales/">Mentions légales</a>
 </nav></footer>
 <div class="toast" id="toast"></div>
+<div id="immersive" role="dialog" aria-modal="true" aria-label="Mode immersif respiration">
+<button class="ghost" id="immClose">Fermer ✕</button>
+<div><div id="immOrb"></div><div id="immPhase">Inspire…</div><div id="immCount">4 temps · puis expire lentement, 6 temps</div>
+<p class="micro" style="margin-top:22px">Suis l’orbe du regard. Rien d’autre à faire.</p></div></div>
+<div id="nowBar" aria-live="polite"><button id="nowToggle" aria-label="Pause ou lecture">❚❚</button><b><span id="nowTitle"></span><small id="nowMeta"></small></b><div id="nowProgress"><i></i></div></div>
+<button class="cta big" id="mobileCta" onclick="goMinute()">Composer ma séance · dès 1 CHF</button>
+
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* Drapeaux de lancement 10 jan. 2027 — défaut masqué/non vendu.
@@ -329,4 +385,77 @@ if(!d.etablissement||!d.nom||!d.ville){m.textContent='Complète établissement, 
 $('#therapistForm').addEventListener('submit',e=>{e.preventDefault();const m=$('#thMsg');const d={nom:$('#thName').value.trim(),email:$('#thEmail').value.trim(),pratique:$('#thPractice').value.trim(),ville:$('#thCity').value.trim(),projet:$('#thPlan').value.trim()};
 if(!d.nom||d.projet.length<10){m.textContent='Complète ton nom et ce que tu publierais.';return}if(!validEmail(d.email)){m.textContent='E-mail invalide, vérifie-le.';return}if(!$('#thConsent').checked){m.textContent='Coche l’accord de recontact pour envoyer.';return}submitLead('therapeute',d,m)});
 plays.oninput=calc;setRate(false);updateDurationLabels();refresh();
-</script></body></html>
+</script>
+<script>
+/* immersive-v2 */
+(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// scroll progress + cursor glow + reveal + nav active
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);q('#scrollbarTop').style.width=(p*100)+'%'},{passive:true});
+addEventListener('pointermove',e=>{const g=q('#cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
+qa('section,.card,.moment,.stepcard,.mix,.quick button').forEach(el=>el.classList.add('reveal'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+qa('.reveal').forEach(el=>io.observe(el));
+const navIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)qa('.nav nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+qa('main section[id]').forEach(el=>navIo.observe(el));
+// time-aware greeting + recommendation
+const hour=new Date().getHours();
+const reco=hour>=22||hour<5?['nuit','Il est tard : la maison qui s’endort est prête.']:hour>=17?['soir','Fin de journée : le lac au crépuscule t’attend.']:hour<11?['pause','Bon matin : cinq minutes pour poser le cap.']:['pause','Une pause de cinq minutes peut changer l’après-midi.'];
+q('#greeting').textContent=hour>=22||hour<5?'La nuit peut commencer doucement.':hour>=17?'La journée peut se déposer.':hour<11?'Bon matin. On respire ?':'Un moment, trois taps.';
+q('#timeHint').textContent='Suggestion selon l’heure : '+reco[1];
+// quick start: configure builder in one tap
+function clickOpt(group,text){qa('[data-k="'+group+'"] .opt').forEach(o=>{if(o.textContent.trim()===text)o.click()})}
+const presets={pause:['Pause de 90 secondes','7 minutes · 1 CHF','Clairière'],soir:['Fermer la journée','7 minutes · 1 CHF','Lac au crépuscule'],nuit:['Avant de dormir','20 minutes · 5 CHF','Nuit étoilée']};
+qa('[data-quick]').forEach(b=>b.onclick=()=>{const[m,d,a]=presets[b.dataset.quick];clickOpt('moment',m);clickOpt('duree',d);clickOpt('ambiance',a);goMinute();toast('Réglé pour toi : '+m.toLowerCase()+'. Tu peux encore tout changer.');setTimeout(()=>q('#compose').focus({preventScroll:true}),700)});
+// live summary sentence
+function summary(){const name=(q('#firstName').value||'').trim();const meta=q('#sessionMeta').textContent;const title=q('#sessionTitle').textContent;
+q('#liveSummary').textContent='Ta séance : '+(name?name+', ':'')+title.toLowerCase()+' — '+meta+'. Prête en environ une minute, sans abonnement obligatoire.'}
+new MutationObserver(summary).observe(q('#sessionMeta'),{childList:true,characterData:true,subtree:true});
+q('#firstName').addEventListener('input',summary);summary();
+// immersive fullscreen breathing 4 / 6
+let immTimers=[];
+function immCycle(){const orb=q('#immOrb'),ph=q('#immPhase'),ct=q('#immCount');
+const step=(label,sub,inhale,ms,next)=>{ph.textContent=label;ct.textContent=sub;orb.style.transitionDuration=(ms/1000)+'s';orb.classList.toggle('inhale',inhale);if(navigator.vibrate)navigator.vibrate(12);immTimers.push(setTimeout(next,ms))};
+const loop=()=>step('Inspire…','4 temps · laisse l’air entrer',true,4000,()=>step('Expire lentement…','6 temps · laisse tout redescendre',false,6000,loop));loop()}
+function openImm(){q('#immersive').classList.add('open');document.body.style.overflow='hidden';immCycle();q('#immClose').focus()}
+function closeImm(){q('#immersive').classList.remove('open');document.body.style.overflow='';immTimers.forEach(clearTimeout);immTimers=[];q('#immOrb').classList.remove('inhale')}
+q('#immBtn').onclick=openImm;q('#immClose').onclick=closeImm;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&q('#immersive').classList.contains('open'))closeImm()});
+// catalogue filters + single-player + now bar
+const cards=qa('#catalogue .card');
+cards.forEach(card=>{const tag=card.querySelector('.tag').textContent;const mins=parseInt((tag.match(/(\d+)\s*min/)||[])[1]||99);
+card.dataset.mins=mins;card.dataset.soir=/lac|maison|fermer|deux voix/i.test(card.querySelector('h3').textContent)?'1':'';card.dataset.duo=/Duo/.test(tag)?'1':''});
+qa('[data-filter]').forEach(b=>b.onclick=()=>{qa('[data-filter]').forEach(x=>x.classList.toggle('sel',x===b));const f=b.dataset.filter;
+cards.forEach(c=>c.classList.toggle('hide',!(f==='tous'||(f==='court'&&+c.dataset.mins<=7)||(f==='soir'&&c.dataset.soir)||(f==='duo'&&c.dataset.duo))))});
+let current=null;
+qa('#catalogue audio').forEach(audio=>{const card=audio.closest('.card'),title=card.querySelector('h3').textContent,meta=card.querySelector('.tag').textContent;
+audio.addEventListener('play',()=>{qa('#catalogue audio').forEach(a=>{if(a!==audio)a.pause()});current=audio;
+cards.forEach(c=>c.classList.toggle('playing',c===card));q('#nowTitle').textContent=title;q('#nowMeta').textContent=meta+' · catalogue Calmora';
+q('#nowBar').classList.add('show');q('#nowToggle').textContent='❚❚'});
+audio.addEventListener('pause',()=>{if(current===audio)q('#nowToggle').textContent='▶';card.classList.remove('playing')});
+audio.addEventListener('ended',()=>{card.classList.remove('playing');q('#nowBar').classList.remove('show');current=null});
+audio.addEventListener('timeupdate',()=>{if(current===audio&&audio.duration)q('#nowProgress i').style.width=(audio.currentTime/audio.duration*100)+'%'})});
+q('#nowToggle').onclick=()=>{if(!current)return;current.paused?current.play():current.pause()};
+// ambiance mixer: generated noise, filtered per mood, LFO for lake
+let actx=null;const mixes={};
+function noiseBuffer(){const len=actx.sampleRate*3,buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);let last=0;
+for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}return buf}
+function ensureMix(kind){if(mixes[kind])return mixes[kind];
+if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+const src=actx.createBufferSource();src.buffer=noiseBuffer();src.loop=true;
+const f=actx.createBiquadFilter(),g=actx.createGain();g.gain.value=0;
+if(kind==='pluie'){f.type='bandpass';f.frequency.value=1400;f.Q.value=.45}
+if(kind==='lac'){f.type='lowpass';f.frequency.value=520;
+const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.09;lg.gain.value=260;lfo.connect(lg);lg.connect(f.frequency);lfo.start()}
+if(kind==='nuit'){f.type='lowpass';f.frequency.value=240}
+src.connect(f);f.connect(g);g.connect(actx.destination);src.start();
+return mixes[kind]={g,on:false}}
+qa('.mix').forEach(box=>{const kind=box.dataset.mix,btn=box.querySelector('button'),vol=box.querySelector('input');
+btn.onclick=async()=>{const m=ensureMix(kind);await actx.resume();m.on=!m.on;box.classList.toggle('on',m.on);
+btn.textContent=m.on?'Arrêter':'Écouter';btn.setAttribute('aria-pressed',String(m.on));
+m.g.gain.linearRampToValueAtTime(m.on?vol.value/100*.16:0,actx.currentTime+1.2);
+if(m.on)toast('Ambiance '+kind+' — mélange-la avec une autre si tu veux.')};
+vol.oninput=()=>{const m=mixes[kind];if(m&&m.on)m.g.gain.linearRampToValueAtTime(vol.value/100*.16,actx.currentTime+.2)}});
+})();
+</script>
+</body></html>
